@@ -1,6 +1,5 @@
-.github/workflows/
 name: Gerar APK
-
+.github/workflows/
 on:
   push:
   workflow_dispatch:
