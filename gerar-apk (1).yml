@@ -1,0 +1,38 @@
+name: Gerar APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Instalar dependencias
+        run: |
+          npm install
+          pip install pillow
+      - name: Montar o projeto Android
+        run: |
+          mkdir -p www
+          cp Frosty_FC.html www/index.html
+          npx cap add android
+          python3 preparar.py
+          npx cap sync android
+      - name: Compilar o APK
+        run: |
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug
+      - name: Guardar o APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: frosty-fc-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
