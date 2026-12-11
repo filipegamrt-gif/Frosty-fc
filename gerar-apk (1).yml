@@ -1,3 +1,4 @@
+.github/workflows/
 name: Gerar APK
 
 on:
